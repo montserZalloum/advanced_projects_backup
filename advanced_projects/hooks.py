@@ -1,14 +1,31 @@
 app_name = "advanced_projects"
 app_title = "Advanced Projects"
 app_publisher = "Corex"
-app_description = "Advanced Projects"
+app_description = "PMI-PMP® aligned project management with Agile, Waterfall, Lean & Hybrid methodologies"
 app_email = "dev@corex.com"
 app_license = "mit"
+app_version = "1.0.0"
 
 # Apps
 # ------------------
 
 # required_apps = []
+
+# Fixtures
+# --------
+fixtures = [
+	{
+		"dt": "Role",
+		"filters": [
+			[
+				"name",
+				"in",
+				["AP Project Manager", "AP Team Member", "AP Stakeholder", "AP Administrator"]
+			]
+		]
+	},
+	"AP Settings"
+]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -25,8 +42,8 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/advanced_projects/css/advanced_projects.css"
-# app_include_js = "/assets/advanced_projects/js/advanced_projects.js"
+app_include_css = "/assets/advanced_projects/css/advanced_projects.css"
+app_include_js = "/assets/advanced_projects/js/advanced_projects.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/advanced_projects/css/advanced_projects.css"
@@ -82,8 +99,7 @@ app_license = "mit"
 # Installation
 # ------------
 
-# before_install = "advanced_projects.install.before_install"
-# after_install = "advanced_projects.install.after_install"
+after_install = "advanced_projects.install.after_install"
 
 # Uninstallation
 # ------------

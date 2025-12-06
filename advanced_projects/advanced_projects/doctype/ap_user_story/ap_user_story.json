@@ -1,0 +1,140 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "story_id",
+  "title",
+  "column_break_4",
+  "backlog",
+  "sprint",
+  "section_break_7",
+  "user_story",
+  "acceptance_criteria",
+  "section_break_10",
+  "story_points",
+  "priority",
+  "column_break_13",
+  "assigned_to",
+  "status"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "AP Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "story_id",
+   "fieldtype": "Data",
+   "label": "Story ID",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_4",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "backlog",
+   "fieldtype": "Link",
+   "label": "Backlog",
+   "options": "AP Backlog"
+  },
+  {
+   "fieldname": "sprint",
+   "fieldtype": "Link",
+   "label": "Sprint",
+   "options": "AP Sprint"
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "User Story"
+  },
+  {
+   "fieldname": "user_story",
+   "fieldtype": "Text",
+   "label": "User Story (As a... I want... So that...)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "acceptance_criteria",
+   "fieldtype": "Text",
+   "label": "Acceptance Criteria"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Details"
+  },
+  {
+   "fieldname": "story_points",
+   "fieldtype": "Int",
+   "label": "Story Points"
+  },
+  {
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh\nCritical",
+   "default": "Medium",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_13",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "assigned_to",
+   "fieldtype": "Link",
+   "label": "Assigned To",
+   "options": "User"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Backlog\nSprint Backlog\nIn Progress\nTesting\nDone",
+   "default": "Backlog",
+   "in_list_view": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP User Story",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:story_id",
+ "track_changes": 1
+}

@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "quality_objective",
+  "column_break_3",
+  "responsible_person",
+  "section_break_5",
+  "quality_standards",
+  "quality_metrics",
+  "section_break_8",
+  "review_frequency"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "AP Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "quality_objective",
+   "fieldtype": "Data",
+   "label": "Quality Objective",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "responsible_person",
+   "fieldtype": "Link",
+   "label": "Responsible Person",
+   "options": "User"
+  },
+  {
+   "fieldname": "section_break_5",
+   "fieldtype": "Section Break",
+   "label": "Standards & Metrics"
+  },
+  {
+   "fieldname": "quality_standards",
+   "fieldtype": "Text",
+   "label": "Quality Standards"
+  },
+  {
+   "fieldname": "quality_metrics",
+   "fieldtype": "Table",
+   "label": "Quality Metrics",
+   "options": "AP Quality Metric"
+  },
+  {
+   "fieldname": "section_break_8",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "fieldname": "review_frequency",
+   "fieldtype": "Select",
+   "label": "Review Frequency",
+   "options": "Weekly\nBi-weekly\nMonthly\nQuarterly"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP Quality Plan",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:{project}-QP-{#####}"
+}

@@ -1,0 +1,294 @@
+/* Advanced Projects - Main Stylesheet */
+
+/* Dashboard Cards */
+.ap-dashboard .card {
+	border-radius: 8px;
+	transition: all 0.3s ease;
+}
+
+.ap-dashboard .card:hover {
+	box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+	transform: translateY(-2px);
+}
+
+/* Methodology Badges */
+.methodology-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 8px 16px;
+	margin: 5px;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	border-radius: 20px;
+	font-weight: 500;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.methodology-badge i {
+	margin-right: 8px;
+}
+
+/* Project Health Indicators */
+.health-indicator {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	margin-right: 8px;
+}
+
+.health-indicator.green {
+	background-color: #28a745;
+}
+
+.health-indicator.yellow {
+	background-color: #ffc107;
+}
+
+.health-indicator.red {
+	background-color: #dc3545;
+}
+
+/* Kanban Board Styles */
+.ap-kanban-board {
+	display: flex;
+	gap: 16px;
+	overflow-x: auto;
+	padding: 16px;
+}
+
+.ap-kanban-column {
+	min-width: 300px;
+	background-color: #f8f9fa;
+	border-radius: 8px;
+	padding: 16px;
+}
+
+.ap-kanban-column-header {
+	font-weight: 600;
+	margin-bottom: 12px;
+	padding-bottom: 8px;
+	border-bottom: 2px solid #dee2e6;
+}
+
+.ap-kanban-card {
+	background: white;
+	padding: 12px;
+	margin-bottom: 12px;
+	border-radius: 6px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+	cursor: move;
+	transition: all 0.2s;
+}
+
+.ap-kanban-card:hover {
+	box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+	transform: translateY(-2px);
+}
+
+/* Gantt Chart Styles */
+.ap-gantt-container {
+	width: 100%;
+	overflow-x: auto;
+	padding: 16px;
+	background: white;
+	border-radius: 8px;
+}
+
+/* Risk Matrix */
+.ap-risk-matrix {
+	display: grid;
+	grid-template-columns: repeat(5, 1fr);
+	grid-template-rows: repeat(5, 80px);
+	gap: 4px;
+	padding: 16px;
+}
+
+.ap-risk-cell {
+	border: 1px solid #dee2e6;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 4px;
+	font-size: 12px;
+	cursor: pointer;
+	transition: all 0.2s;
+}
+
+.ap-risk-cell:hover {
+	transform: scale(1.05);
+	z-index: 10;
+}
+
+.ap-risk-cell.low {
+	background-color: #d4edda;
+}
+
+.ap-risk-cell.medium {
+	background-color: #fff3cd;
+}
+
+.ap-risk-cell.high {
+	background-color: #f8d7da;
+}
+
+/* Sprint Burndown Chart */
+.ap-burndown-chart {
+	width: 100%;
+	height: 400px;
+	padding: 16px;
+}
+
+/* Timeline View */
+.ap-timeline {
+	position: relative;
+	padding: 20px 0;
+}
+
+.ap-timeline-item {
+	position: relative;
+	padding-left: 40px;
+	padding-bottom: 30px;
+}
+
+.ap-timeline-item:before {
+	content: '';
+	position: absolute;
+	left: 10px;
+	top: 0;
+	bottom: -30px;
+	width: 2px;
+	background-color: #007bff;
+}
+
+.ap-timeline-marker {
+	position: absolute;
+	left: 4px;
+	top: 5px;
+	width: 14px;
+	height: 14px;
+	border-radius: 50%;
+	background-color: #007bff;
+	border: 2px solid white;
+	box-shadow: 0 0 0 2px #007bff;
+}
+
+/* Stats Cards */
+.ap-stat-card {
+	background: white;
+	padding: 20px;
+	border-radius: 8px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+	text-align: center;
+}
+
+.ap-stat-value {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-bottom: 8px;
+}
+
+.ap-stat-label {
+	color: #6c757d;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	letter-spacing: 0.5px;
+}
+
+/* Progress Bars */
+.ap-progress {
+	height: 8px;
+	border-radius: 4px;
+	background-color: #e9ecef;
+	overflow: hidden;
+}
+
+.ap-progress-bar {
+	height: 100%;
+	background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+	transition: width 0.3s ease;
+}
+
+/* Buttons */
+.ap-btn-primary {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	border: none;
+	color: white;
+	padding: 10px 20px;
+	border-radius: 6px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.3s;
+}
+
+.ap-btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+/* Modals */
+.ap-modal-header {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	padding: 20px;
+	border-radius: 8px 8px 0 0;
+}
+
+/* Tags */
+.ap-tag {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 12px;
+	font-size: 0.85rem;
+	font-weight: 500;
+}
+
+.ap-tag.agile {
+	background-color: #e3f2fd;
+	color: #1976d2;
+}
+
+.ap-tag.waterfall {
+	background-color: #f3e5f5;
+	color: #7b1fa2;
+}
+
+.ap-tag.lean {
+	background-color: #e8f5e9;
+	color: #388e3c;
+}
+
+.ap-tag.hybrid {
+	background-color: #fff3e0;
+	color: #f57c00;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+	.ap-kanban-board {
+		flex-direction: column;
+	}
+	
+	.ap-kanban-column {
+		min-width: 100%;
+	}
+	
+	.ap-risk-matrix {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* Print Styles */
+@media print {
+	.ap-kanban-card,
+	.ap-stat-card {
+		box-shadow: none;
+		border: 1px solid #dee2e6;
+	}
+	
+	.methodology-badge {
+		background: white !important;
+		color: black !important;
+		border: 1px solid #dee2e6;
+	}
+}

@@ -1,0 +1,242 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project_name",
+  "project_code",
+  "column_break_3",
+  "methodology_type",
+  "project_phase",
+  "status",
+  "section_break_7",
+  "sponsor",
+  "project_manager",
+  "column_break_10",
+  "company",
+  "section_break_12",
+  "start_date",
+  "end_date",
+  "column_break_15",
+  "planned_budget",
+  "actual_cost",
+  "section_break_18",
+  "description",
+  "objectives",
+  "section_break_21",
+  "constraints",
+  "assumptions",
+  "section_break_24",
+  "success_criteria",
+  "section_break_26",
+  "scope_baseline",
+  "schedule_baseline",
+  "cost_baseline",
+  "section_break_30",
+  "stakeholders"
+ ],
+ "fields": [
+  {
+   "fieldname": "project_name",
+   "fieldtype": "Data",
+   "label": "Project Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_code",
+   "fieldtype": "Data",
+   "label": "Project Code",
+   "unique": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "methodology_type",
+   "fieldtype": "Select",
+   "label": "Methodology",
+   "options": "Agile\nWaterfall\nLean\nHybrid",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "project_phase",
+   "fieldtype": "Select",
+   "label": "Project Phase",
+   "options": "Initiating\nPlanning\nExecuting\nMonitoring & Controlling\nClosing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Planning\nActive\nOn Hold\nCompleted\nCancelled",
+   "default": "Planning",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_7",
+   "fieldtype": "Section Break",
+   "label": "Key Personnel"
+  },
+  {
+   "fieldname": "sponsor",
+   "fieldtype": "Link",
+   "label": "Sponsor",
+   "options": "User"
+  },
+  {
+   "fieldname": "project_manager",
+   "fieldtype": "Link",
+   "label": "Project Manager",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_10",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Dates & Budget"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_15",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "planned_budget",
+   "fieldtype": "Currency",
+   "label": "Planned Budget"
+  },
+  {
+   "fieldname": "actual_cost",
+   "fieldtype": "Currency",
+   "label": "Actual Cost",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_18",
+   "fieldtype": "Section Break",
+   "label": "Project Details"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  },
+  {
+   "fieldname": "objectives",
+   "fieldtype": "Text",
+   "label": "Objectives"
+  },
+  {
+   "fieldname": "section_break_21",
+   "fieldtype": "Section Break",
+   "label": "Constraints & Assumptions"
+  },
+  {
+   "fieldname": "constraints",
+   "fieldtype": "Table",
+   "label": "Constraints",
+   "options": "AP Project Constraint"
+  },
+  {
+   "fieldname": "assumptions",
+   "fieldtype": "Table",
+   "label": "Assumptions",
+   "options": "AP Project Assumption"
+  },
+  {
+   "fieldname": "section_break_24",
+   "fieldtype": "Section Break",
+   "label": "Success Criteria"
+  },
+  {
+   "fieldname": "success_criteria",
+   "fieldtype": "Table",
+   "label": "Success Criteria",
+   "options": "AP Project Success Criteria"
+  },
+  {
+   "fieldname": "section_break_26",
+   "fieldtype": "Section Break",
+   "label": "Baselines"
+  },
+  {
+   "fieldname": "scope_baseline",
+   "fieldtype": "Long Text",
+   "label": "Scope Baseline"
+  },
+  {
+   "fieldname": "schedule_baseline",
+   "fieldtype": "Long Text",
+   "label": "Schedule Baseline"
+  },
+  {
+   "fieldname": "cost_baseline",
+   "fieldtype": "Long Text",
+   "label": "Cost Baseline"
+  },
+  {
+   "fieldname": "section_break_30",
+   "fieldtype": "Section Break",
+   "label": "Stakeholders"
+  },
+  {
+   "fieldname": "stakeholders",
+   "fieldtype": "Table",
+   "label": "Stakeholders",
+   "options": "AP Project Stakeholder Item"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP Project",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:project_name",
+ "title_field": "project_name",
+ "track_changes": 1,
+ "is_tree": 0
+}

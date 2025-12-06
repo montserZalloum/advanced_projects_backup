@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "stakeholder_name",
+  "role",
+  "section_break_4",
+  "interest_level",
+  "influence_level",
+  "column_break_7",
+  "contact_frequency",
+  "section_break_9",
+  "engagement_strategy"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "AP Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "stakeholder_name",
+   "fieldtype": "Link",
+   "label": "Stakeholder Name",
+   "options": "User",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "role",
+   "fieldtype": "Data",
+   "label": "Role",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_4",
+   "fieldtype": "Section Break",
+   "label": "Analysis"
+  },
+  {
+   "fieldname": "interest_level",
+   "fieldtype": "Select",
+   "label": "Interest Level",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fieldname": "influence_level",
+   "fieldtype": "Select",
+   "label": "Influence Level",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "fieldname": "column_break_7",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_frequency",
+   "fieldtype": "Select",
+   "label": "Contact Frequency",
+   "options": "Daily\nWeekly\nBi-weekly\nMonthly"
+  },
+  {
+   "fieldname": "section_break_9",
+   "fieldtype": "Section Break",
+   "label": "Strategy"
+  },
+  {
+   "fieldname": "engagement_strategy",
+   "fieldtype": "Text",
+   "label": "Engagement Strategy"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP Stakeholder",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "format:{project}-{stakeholder_name}"
+}

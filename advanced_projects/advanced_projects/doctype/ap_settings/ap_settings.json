@@ -1,0 +1,126 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:settings_name",
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "settings_name",
+  "setup_completed",
+  "section_break_3",
+  "enabled_methodologies",
+  "default_project_template",
+  "section_break_6",
+  "enable_baselines",
+  "enable_earned_value_management",
+  "enable_resource_leveling",
+  "section_break_10",
+  "auto_calculate_task_dates",
+  "send_notification_on_milestone",
+  "send_notification_on_risk_change"
+ ],
+ "fields": [
+  {
+   "default": "AP Settings",
+   "fieldname": "settings_name",
+   "fieldtype": "Data",
+   "label": "Settings Name",
+   "read_only": 1,
+   "unique": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "setup_completed",
+   "fieldtype": "Check",
+   "label": "Setup Completed"
+  },
+  {
+   "fieldname": "section_break_3",
+   "fieldtype": "Section Break",
+   "label": "Methodology Configuration"
+  },
+  {
+   "fieldname": "enabled_methodologies",
+   "fieldtype": "MultiSelect",
+   "label": "Enabled Methodologies",
+   "options": "Agile\nWaterfall\nLean\nHybrid",
+   "reqd": 1
+  },
+  {
+   "fieldname": "default_project_template",
+   "fieldtype": "Data",
+   "label": "Default Project Template"
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "default": "1",
+   "fieldname": "enable_baselines",
+   "fieldtype": "Check",
+   "label": "Enable Baselines (Scope, Schedule, Cost)"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_earned_value_management",
+   "fieldtype": "Check",
+   "label": "Enable Earned Value Management"
+  },
+  {
+   "default": "0",
+   "fieldname": "enable_resource_leveling",
+   "fieldtype": "Check",
+   "label": "Enable Resource Leveling"
+  },
+  {
+   "fieldname": "section_break_10",
+   "fieldtype": "Section Break",
+   "label": "Automation"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_calculate_task_dates",
+   "fieldtype": "Check",
+   "label": "Auto Calculate Task Dates from Dependencies"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_notification_on_milestone",
+   "fieldtype": "Check",
+   "label": "Send Notification on Milestone Completion"
+  },
+  {
+   "default": "1",
+   "fieldname": "send_notification_on_risk_change",
+   "fieldtype": "Check",
+   "label": "Send Notification on Risk Status Change"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

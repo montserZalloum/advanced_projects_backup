@@ -1,0 +1,322 @@
+{% extends "templates/web.html" %}
+
+{% block title %}Advanced Projects{% endblock %}
+
+{% block page_content %}
+<div class="advanced-projects-home">
+	<div id="ap-wizard-container"></div>
+	<div id="ap-dashboard-container"></div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+$(document).ready(function() {
+	// Check if setup is completed
+	frappe.call({
+		method: 'advanced_projects.advanced_projects.doctype.ap_settings.ap_settings.APSettings.is_setup_completed',
+		callback: function(r) {
+			if (!r.message) {
+				showMethodologyWizard();
+			} else {
+				showDashboard();
+			}
+		}
+	});
+});
+
+function showMethodologyWizard() {
+	const wizard = new frappe.ui.Dialog({
+		title: __('Welcome to Advanced Projects'),
+		size: 'large',
+		fields: [
+			{
+				fieldtype: 'HTML',
+				options: `
+					<div class="text-center" style="padding: 20px;">
+						<h3>🚀 Let's Get Started!</h3>
+						<p>Advanced Projects provides PMI-PMP® aligned project management.</p>
+						<p>Select the methodologies you plan to use:</p>
+					</div>
+				`
+			},
+			{
+				fieldname: 'methodologies',
+				label: __('Select Methodologies'),
+				fieldtype: 'MultiCheck',
+				options: [
+					{label: 'Agile', value: 'Agile', description: 'Iterative, sprint-based development'},
+					{label: 'Waterfall', value: 'Waterfall', description: 'Sequential, phase-based approach'},
+					{label: 'Lean', value: 'Lean', description: 'Waste elimination & continuous improvement'},
+					{label: 'Hybrid', value: 'Hybrid', description: 'Combination of Agile & Waterfall'}
+				],
+				reqd: 1
+			},
+			{
+				fieldtype: 'HTML',
+				options: `
+					<div style="padding: 20px; margin-top: 20px; background-color: #f8f9fa; border-radius: 5px;">
+						<h5>Methodology Overview:</h5>
+						<ul>
+							<li><strong>Agile:</strong> Sprints, User Stories, Backlogs, Kanban boards, Burndown charts</li>
+							<li><strong>Waterfall:</strong> Phases, Milestones, Gantt charts, Baseline tracking</li>
+							<li><strong>Lean:</strong> Value streams, Waste elimination, Cycle time analysis</li>
+							<li><strong>Hybrid:</strong> Combines Waterfall phases with Agile sprints</li>
+						</ul>
+					</div>
+				`
+			}
+		],
+		primary_action_label: __('Complete Setup'),
+		primary_action: function(values) {
+			if (!values.methodologies || values.methodologies.length === 0) {
+				frappe.msgprint(__('Please select at least one methodology'));
+				return;
+			}
+			
+			frappe.call({
+				method: 'frappe.client.set_value',
+				args: {
+					doctype: 'AP Settings',
+					name: 'AP Settings',
+					fieldname: {
+						enabled_methodologies: values.methodologies.join(','),
+						setup_completed: 1
+					}
+				},
+				callback: function(r) {
+					wizard.hide();
+					frappe.msgprint({
+						title: __('Setup Complete'),
+						message: __('Your Advanced Projects module is ready to use!'),
+						indicator: 'green'
+					});
+					setTimeout(() => {
+						window.location.reload();
+					}, 2000);
+				}
+			});
+		}
+	});
+	
+	wizard.show();
+	$('#ap-dashboard-container').hide();
+}
+
+function showDashboard() {
+	$('#ap-wizard-container').hide();
+	
+	frappe.call({
+		method: 'advanced_projects.api.get_dashboard_data',
+		callback: function(r) {
+			if (r.message) {
+				renderDashboard(r.message);
+			}
+		}
+	});
+}
+
+function renderDashboard(data) {
+	const html = `
+		<div class="ap-dashboard">
+			<div class="page-title">
+				<h1>Advanced Projects Dashboard</h1>
+				<p class="text-muted">PMI-PMP® Aligned Project Management</p>
+			</div>
+			
+			<div class="row mt-4">
+				<div class="col-md-3">
+					<div class="card">
+						<div class="card-body text-center">
+							<h2 class="text-primary">${data.total_projects || 0}</h2>
+							<p>Total Projects</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card">
+						<div class="card-body text-center">
+							<h2 class="text-success">${data.active_projects || 0}</h2>
+							<p>Active Projects</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card">
+						<div class="card-body text-center">
+							<h2 class="text-warning">${data.at_risk_projects || 0}</h2>
+							<p>At Risk</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card">
+						<div class="card-body text-center">
+							<h2 class="text-info">${data.upcoming_milestones || 0}</h2>
+							<p>Upcoming Milestones</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<div class="row mt-4">
+				<div class="col-md-6">
+					<div class="card">
+						<div class="card-header">
+							<h4>Quick Actions</h4>
+						</div>
+						<div class="card-body">
+							<div class="list-group">
+								<a href="/app/ap-project/new" class="list-group-item list-group-item-action">
+									<i class="fa fa-plus-circle"></i> Create New Project
+								</a>
+								<a href="/app/ap-sprint/new" class="list-group-item list-group-item-action">
+									<i class="fa fa-calendar"></i> Create New Sprint
+								</a>
+								<a href="/app/ap-issue-log/new" class="list-group-item list-group-item-action">
+									<i class="fa fa-exclamation-triangle"></i> Log Issue
+								</a>
+								<a href="/app/ap-risk-register/new" class="list-group-item list-group-item-action">
+									<i class="fa fa-shield"></i> Register Risk
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				
+				<div class="col-md-6">
+					<div class="card">
+						<div class="card-header">
+							<h4>Enabled Methodologies</h4>
+						</div>
+						<div class="card-body">
+							<div id="methodologies-list">
+								${renderMethodologies(data.enabled_methodologies)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<div class="row mt-4">
+				<div class="col-md-12">
+					<div class="card">
+						<div class="card-header">
+							<h4>Recent Projects</h4>
+						</div>
+						<div class="card-body">
+							<div id="recent-projects">
+								${renderRecentProjects(data.recent_projects)}
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	`;
+	
+	$('#ap-dashboard-container').html(html);
+}
+
+function renderMethodologies(methodologies) {
+	if (!methodologies || methodologies.length === 0) {
+		return '<p class="text-muted">No methodologies enabled</p>';
+	}
+	
+	const icons = {
+		'Agile': 'fa-refresh',
+		'Waterfall': 'fa-water',
+		'Lean': 'fa-line-chart',
+		'Hybrid': 'fa-random'
+	};
+	
+	return methodologies.map(m => `
+		<div class="methodology-badge">
+			<i class="fa ${icons[m] || 'fa-check'}"></i>
+			<span>${m}</span>
+		</div>
+	`).join('');
+}
+
+function renderRecentProjects(projects) {
+	if (!projects || projects.length === 0) {
+		return '<p class="text-muted">No projects yet. <a href="/app/ap-project/new">Create your first project</a></p>';
+	}
+	
+	return `
+		<table class="table table-bordered">
+			<thead>
+				<tr>
+					<th>Project Name</th>
+					<th>Methodology</th>
+					<th>Status</th>
+					<th>Manager</th>
+					<th>Progress</th>
+				</tr>
+			</thead>
+			<tbody>
+				${projects.map(p => `
+					<tr>
+						<td><a href="/app/ap-project/${p.name}">${p.project_name}</a></td>
+						<td><span class="badge badge-primary">${p.methodology_type}</span></td>
+						<td><span class="badge badge-${getStatusColor(p.status)}">${p.status}</span></td>
+						<td>${p.project_manager || '-'}</td>
+						<td>
+							<div class="progress">
+								<div class="progress-bar" role="progressbar" style="width: ${p.progress || 0}%">
+									${p.progress || 0}%
+								</div>
+							</div>
+						</td>
+					</tr>
+				`).join('')}
+			</tbody>
+		</table>
+	`;
+}
+
+function getStatusColor(status) {
+	const colors = {
+		'Planning': 'info',
+		'Active': 'success',
+		'On Hold': 'warning',
+		'Completed': 'primary',
+		'Cancelled': 'danger'
+	};
+	return colors[status] || 'secondary';
+}
+</script>
+
+<style>
+.advanced-projects-home {
+	padding: 20px;
+}
+
+.ap-dashboard .card {
+	margin-bottom: 20px;
+	box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.methodology-badge {
+	display: inline-block;
+	padding: 10px 15px;
+	margin: 5px;
+	background-color: #e9ecef;
+	border-radius: 5px;
+}
+
+.methodology-badge i {
+	margin-right: 8px;
+	color: #007bff;
+}
+
+.page-title {
+	margin-bottom: 30px;
+}
+
+.page-title h1 {
+	color: #333;
+	font-weight: 600;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,143 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-12-06 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "project",
+  "phase_name",
+  "column_break_3",
+  "phase_type",
+  "sequence",
+  "section_break_6",
+  "start_date",
+  "end_date",
+  "column_break_9",
+  "baseline_start_date",
+  "baseline_end_date",
+  "section_break_12",
+  "phase_gate_criteria",
+  "status",
+  "section_break_15",
+  "predecessor_phase"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "label": "Project",
+   "options": "AP Project",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "phase_name",
+   "fieldtype": "Data",
+   "label": "Phase Name",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "phase_type",
+   "fieldtype": "Select",
+   "label": "Phase Type",
+   "options": "Initiation\nPlanning\nExecution\nTesting\nDeployment\nClosure",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_6",
+   "fieldtype": "Section Break",
+   "label": "Dates"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_9",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "baseline_start_date",
+   "fieldtype": "Date",
+   "label": "Baseline Start Date"
+  },
+  {
+   "fieldname": "baseline_end_date",
+   "fieldtype": "Date",
+   "label": "Baseline End Date"
+  },
+  {
+   "fieldname": "section_break_12",
+   "fieldtype": "Section Break",
+   "label": "Phase Gate"
+  },
+  {
+   "fieldname": "phase_gate_criteria",
+   "fieldtype": "Text",
+   "label": "Phase Gate Criteria"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Not Started\nIn Progress\nGate Review\nCompleted",
+   "default": "Not Started",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_break_15",
+   "fieldtype": "Section Break",
+   "label": "Dependencies"
+  },
+  {
+   "fieldname": "predecessor_phase",
+   "fieldtype": "Link",
+   "label": "Predecessor Phase",
+   "options": "AP Phase"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-12-06 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Advanced Projects",
+ "name": "AP Phase",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:phase_name",
+ "track_changes": 1
+}
